@@ -118,4 +118,38 @@ namespace planning{
 	int Timing::operator==(const Timing& tmg) const {
 		return compTiming(tmg)==0;
 	};
+
+	ostream& operator<<(ostream& s, const Timing& tm){
+		s << "<Timing>\n"
+		<< "<day>\n"
+		<< tm.day << endl 
+		<< "</day>\n"
+		<< "<start>\n"
+		<< tm.start << endl
+		<< "</start>\n"
+		<< "<duration>\n"
+		<< tm.duration << endl
+		<< "</duration>\n"
+		<< "</Timing>";
+		return s;
+	};
+
+	istream& operator>>(istream& s, Timing& tm){
+		string oubliettes;
+		string DAY;
+		Time START, DURATION;
+		getline(s,oubliettes);
+		getline(s,oubliettes);
+		getline(s,DAY);
+		getline(s,oubliettes);
+		getline(s,oubliettes);
+		s >> START;
+		getline(s,oubliettes);
+		getline(s,oubliettes);
+		s >> DURATION;
+		getline(s,oubliettes);
+		getline(s,oubliettes);
+		tm.setDay(DAY); tm.setStart(START); tm.setDuration(DURATION);
+		return s;
+	};
 }

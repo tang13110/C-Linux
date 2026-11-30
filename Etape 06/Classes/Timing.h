@@ -11,6 +11,9 @@ using namespace std;
 namespace planning {
 	class Timing
 	{
+		friend ostream& operator<<(ostream& s, const Timing& tm);
+		friend istream& operator>>(istream& s, Timing& tm);
+
 		private:
 			string day;
 			Time start, duration;
@@ -47,5 +50,4 @@ namespace planning {
 			void display();
 	};
 }
-
 #endif
