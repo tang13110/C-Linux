@@ -27,7 +27,7 @@ int main(int argc,char* argv[])
     switch(choix)
     {
       case 1 : Essai1(); break;
-      //case 2 : Essai2(); break;
+      case 2 : Essai2(); break;
       //case 3 : Essai3(); break;
       //case 4 : Essai4(); break;
       default : fini = true ; break;
@@ -83,7 +83,7 @@ void Essai1()  // Attention : utilisez les flux texte (<< et >>) !!!!
 }
 
 /*********************************************************************************************/
-/*void Essai2()  // Attention : utilisez les flux texte (<< et >>) !!!!
+void Essai2()  // Attention : utilisez les flux texte (<< et >>) !!!!
 {
   cout << "----- 2. Sérialisation/Désérialisation d'un objet de la classe Classroom ------" << endl;
   
@@ -104,7 +104,7 @@ void Essai1()  // Attention : utilisez les flux texte (<< et >>) !!!!
   fichier2 >> c2;
   fichier2.close();
   cout << "Après sérialisation : " << c.toString() << endl;
-}*/
+}
 
 /*********************************************************************************************/
 /*void Essai3()  // Attention : utilisez les flux texte (<< et >>) !!!!

@@ -65,6 +65,36 @@
 
 	//Méthodes amies//
 	ostream& operator<<(ostream& s, const Classroom& clsrm){
-		cout << clsrm.toString();
+		s << "<Classroom>\n"
+		<< "<id>\n"
+		<< to_string(clsrm.id) << endl 
+		<< "</id>\n"
+		<< "<name>\n"
+		<< clsrm.name << endl
+		<< "</name>\n"
+		<< "<seatingCapacity>\n"
+		<< to_string(clsrm.seatingCapacity) << endl
+		<< "</seatingCapacity>\n"
+		<< "</Classroom>";
+		return s;
+	};
+
+	istream& operator>>(istream& s, Classroom& clsrm){
+		string oubliettes;
+		string ID, NAME, SEATING;
+		getline(s,oubliettes);
+		getline(s,oubliettes);
+		getline(s,ID);
+		getline(s,oubliettes);
+		getline(s,oubliettes);
+		getline(s,NAME);
+		getline(s,oubliettes);
+		getline(s,oubliettes);
+		getline(s,SEATING);
+		getline(s,oubliettes);
+		getline(s,oubliettes);
+		clsrm.id = stoi(ID);
+		clsrm.name = NAME;
+		clsrm.seatingCapacity = stoi(SEATING);
 		return s;
 	};

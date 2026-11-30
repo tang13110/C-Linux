@@ -8,6 +8,7 @@ using namespace std;
 class Classroom : public Schedulable
 {
 	friend ostream& operator<<(ostream& s, const Classroom& clsrm);
+	friend istream& operator>>(istream& s, Classroom& clsrm);
 
 	private:
 		int seatingCapacity;
@@ -33,5 +34,4 @@ class Classroom : public Schedulable
 		string tuple() const override;
 		Classroom& operator=(const Classroom& clsrm);
 };
-
 #endif
