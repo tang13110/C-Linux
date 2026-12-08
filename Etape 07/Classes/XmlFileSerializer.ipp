@@ -24,7 +24,9 @@
 				file.open(fileName,ios::in);
 				if(!file.is_open()){throw XmlFileSerializerException(XmlFileSerializerException::FILE_NOT_FOUND);}
 				getline(file, oubliettes);
-				getline(file, oubliettes);
+				getline(file, collectionName);
+				collectionName.erase(0, 1);
+				collectionName.pop_back();
 			}
 		}
 	};
@@ -67,11 +69,18 @@
 	template<typename T>
 	void XmlFileSerializer<T>::write(const T& val){
 		if(mode == READ){throw XmlFileSerializerException(XmlFileSerializerException::NOT_ALLOWED);}
-		file >> val >> endl;
+		file << val << endl;
 	};
 
 	template<typename T>
 	T XmlFileSerializer<T>::read(){
+		string ligne;
+		T comeBack;
 		if(mode == WRITE){throw XmlFileSerializerException(XmlFileSerializerException::NOT_ALLOWED);}
-		
+		int pos = file.tellg();
+		file >> ligne;
+		if(ligne == "</" + (collectionName +'>')){throw XmlFileSerializerException(XmlFileSerializerException::END_OF_FILE);}
+		file.seekg(pos);
+		file >> comeBack;
+		return comeBack;
 	};

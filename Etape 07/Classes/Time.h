@@ -53,6 +53,7 @@ namespace planning {
 
 			//---méthodes---//
 			void display() const;
+			string toString();
 	};
 }
 

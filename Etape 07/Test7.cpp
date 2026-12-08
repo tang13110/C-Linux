@@ -1,4 +1,5 @@
 #include <iostream>
+#include <unistd.h>
 using namespace std;
 
 #include "Time.h"
@@ -10,10 +11,10 @@ using namespace planning;
 
 int  Menu();
 void Essai1();
-//void Essai2();
-//void Essai3();
-//void Essai4();
-//void Essai5();
+void Essai2();
+void Essai3();
+void Essai4();
+void Essai5();
 //void Essai6();
 
 int main(int argc,char* argv[])
@@ -28,10 +29,10 @@ int main(int argc,char* argv[])
     switch(choix)
     {
       case 1 : Essai1(); break;
-      //case 2 : Essai2(); break;
-      //case 3 : Essai3(); break;
-      //case 4 : Essai4(); break;
-      //case 5 : Essai5(); break;
+      case 2 : Essai2(); break;
+      case 3 : Essai3(); break;
+      case 4 : Essai4(); break;
+      case 5 : Essai5(); break;
       //case 6 : Essai6(); break;
       default : fini = true ; break;
     }
@@ -72,23 +73,23 @@ void Essai1()
   cout << "Readable = " << fsw.isReadable() << endl;
   cout << "Writable = " << fsw.isWritable() << endl << endl;
 
-  /*cout << "----- 1.2 Ecriture dans le fichier ----------------------------------------------------------" << endl;
+  cout << "----- 1.2 Ecriture dans le fichier ----------------------------------------------------------" << endl;
   for (int i=1 ; i<15 ; i+=2) {
     cout << i << endl;
     fsw.write(i);
-  }*/
+  }
 
-  /*cout << "----- 1.3 Tentative de lecture dans le fichier ouvert en écriture ---------------------------" << endl;
+  cout << "----- 1.3 Tentative de lecture dans le fichier ouvert en écriture ---------------------------" << endl;
   try {
     int val = fsw.read();
     cout << "val = " << val << endl << endl;
   } catch(const XmlFileSerializerException& e) {
     cout << "Erreur : " << e.getMessage() << " (code = " << e.getCode() << ")" << endl;
-  }*/
+  }
 }
 
 /*******************************************************************************************************/
-/*void Essai2()
+void Essai2()
 {
   cout << "----- 2. Test en lecture du template XmlFileSerializer avec des entiers ---------------------" << endl;
   cout << "----- 2.1 Test d'ouverture d'un fichier non existant ----------------------------------------" << endl;
@@ -125,7 +126,7 @@ void Essai1()
   } catch(const XmlFileSerializerException& e) {
     cout << "Erreur : " << e.getMessage() << " (code = " << e.getCode() << ")" << endl;
   }
-
+  
   if (fsr != nullptr) {
     cout << "Debut de lecture..." << endl;
     bool end = false;
@@ -145,10 +146,10 @@ void Essai1()
     cout << "Fin de lecture." << endl;
     delete fsr;
   }
-}*/
+}
 
 /*******************************************************************************************************/
-/*void Essai3()
+void Essai3()
 {
   cout << "----- 3. Test du template XmlFileSerializer avec des objets Time ----------------------------" << endl;
   cout << "----- 3.1 Creation du fichier ---------------------------------------------------------------" << endl;
@@ -197,10 +198,10 @@ void Essai1()
     cout << "Fin de lecture." << endl;
     delete fsr;
   }
-}*/
+}
 
 /*******************************************************************************************************/
-/*void Essai4()
+void Essai4()
 {
   cout << "----- 4. Test du template XmlFileSerializer avec des objets Timing --------------------------" << endl;
   cout << "----- 4.1 Creation du fichier ---------------------------------------------------------------" << endl;
@@ -256,10 +257,10 @@ void Essai1()
     cout << "Fin de lecture." << endl;
     delete fsr;
   }
-}*/
+}
 
 /*******************************************************************************************************/
-/*void Essai5()
+void Essai5()
 {
   cout << "----- 5. Test du template XmlFileSerializer avec des objets Event ---------------------------" << endl;
   cout << "----- 5.1 Creation du fichier ---------------------------------------------------------------" << endl;
@@ -281,7 +282,9 @@ void Essai1()
   cout << e2.toString() << endl;
 
   Event e3(9,"Theorie Java");
+  cout << "ok pour initialisation" << endl;
   fsw->write(e3);
+  cout << "ok pour write" << endl;
   cout << e3.toString() << endl;
 
   Event e4(17,"Labo C++");
@@ -326,7 +329,7 @@ void Essai1()
     cout << "Fin de lecture." << endl;
     delete fsr;
   }
-}*/
+}
 
 /*******************************************************************************************************/
 /*void Essai6()

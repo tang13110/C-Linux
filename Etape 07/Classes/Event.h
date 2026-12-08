@@ -40,6 +40,7 @@ namespace planning {
 
       //---Méthodes---//
       void display() const;
+      string toString();
 
       //---Variables statiques---//
       static int currentCode;

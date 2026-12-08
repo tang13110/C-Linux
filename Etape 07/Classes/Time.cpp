@@ -167,6 +167,15 @@ namespace planning {
 		}
 	};
 
+	string Time::toString(){
+		if(minute < 10){
+			return to_string(hour) + "h0" + to_string(minute);
+		}
+		else{
+			return to_string(hour) + "h" + to_string(minute);
+		}
+	};
+
 	int Time::compTime(const Time& tm) const {
 		if(hour < tm.hour) return -1;
 		if(hour > tm.hour) return 1;

@@ -79,6 +79,10 @@ namespace planning{
 		duration.display();
 	};
 
+	string Timing::toString(){
+		return getDay() + " " + start.toString() + " " + duration.toString();
+	};
+
 	int Timing::compTiming(const Timing& tmg) const {
 		if(tmg.day == day){
 			if(start > tmg.start) return 1;

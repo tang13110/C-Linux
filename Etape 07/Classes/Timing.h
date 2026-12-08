@@ -44,10 +44,11 @@ namespace planning {
 			int operator>(const Timing& tmg) const;
 			int operator<(const Timing& tmg) const;
 			int operator==(const Timing& tmg) const;
-			//faire l'opérateur égale
+			//faire l'opérateur égal
 
 			//---méthodes---//
 			void display();
+			string toString();
 	};
 }
 #endif

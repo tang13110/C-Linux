@@ -96,6 +96,22 @@ namespace planning {
     }
   };
 
+  string Event::toString(){
+    if (title == NULL && timing == nullptr){
+      return to_string(code);
+    }else{
+      if(title == NULL){
+        return to_string(code) + " " + timing->toString();
+      }else{
+        if(timing == nullptr){
+          return to_string(code) + " " + title;
+        }else{
+          return to_string(code) + " " + title + " " + timing->toString();
+        }
+      }
+    }
+  };
+
   //---Méthodes AMIES---//
 
   ostream& operator<<(ostream& s, const Event& vnt){
