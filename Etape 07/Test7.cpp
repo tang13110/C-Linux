@@ -6,10 +6,10 @@ using namespace std;
 #include "Event.h"
 using namespace planning;
 #include "Classroom.h"
-//#include "XmlFileSerializer.hpp"
+#include "XmlFileSerializer.hpp"
 
 int  Menu();
-//void Essai1();
+void Essai1();
 //void Essai2();
 //void Essai3();
 //void Essai4();
@@ -27,7 +27,7 @@ int main(int argc,char* argv[])
     else choix = Menu();
     switch(choix)
     {
-      //case 1 : Essai1(); break;
+      case 1 : Essai1(); break;
       //case 2 : Essai2(); break;
       //case 3 : Essai3(); break;
       //case 4 : Essai4(); break;
@@ -62,7 +62,7 @@ int Menu()
 }
 
 /*******************************************************************************************************/
-/*void Essai1()
+void Essai1()
 {
   cout << "----- 1. Test en écriture du template XmlFileSerializer avec des entiers --------------------" << endl;
   cout << "----- 1.1 Creation du fichier ---------------------------------------------------------------" << endl;
@@ -72,20 +72,20 @@ int Menu()
   cout << "Readable = " << fsw.isReadable() << endl;
   cout << "Writable = " << fsw.isWritable() << endl << endl;
 
-  cout << "----- 1.2 Ecriture dans le fichier ----------------------------------------------------------" << endl;
+  /*cout << "----- 1.2 Ecriture dans le fichier ----------------------------------------------------------" << endl;
   for (int i=1 ; i<15 ; i+=2) {
     cout << i << endl;
     fsw.write(i);
-  }
+  }*/
 
-  cout << "----- 1.3 Tentative de lecture dans le fichier ouvert en écriture ---------------------------" << endl;
+  /*cout << "----- 1.3 Tentative de lecture dans le fichier ouvert en écriture ---------------------------" << endl;
   try {
     int val = fsw.read();
     cout << "val = " << val << endl << endl;
   } catch(const XmlFileSerializerException& e) {
     cout << "Erreur : " << e.getMessage() << " (code = " << e.getCode() << ")" << endl;
-  }
-}*/
+  }*/
+}
 
 /*******************************************************************************************************/
 /*void Essai2()

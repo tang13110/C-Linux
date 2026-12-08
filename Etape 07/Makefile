@@ -1,8 +1,8 @@
 WAY=./Classes/
-OBJ=$(WAY)Time.o $(WAY)Event.o $(WAY)Timing.o $(WAY)Professor.o $(WAY)Group.o $(WAY)Schedulable.o $(WAY)Classroom.o $(WAY)Exception.o $(WAY)TimeException.o $(WAY)TimingException.o 
+OBJ=$(WAY)Time.o $(WAY)Event.o $(WAY)Timing.o $(WAY)Professor.o $(WAY)Group.o $(WAY)Schedulable.o $(WAY)Classroom.o $(WAY)Exception.o $(WAY)TimeException.o $(WAY)TimingException.o $(WAY)XmlFileSerializerException.o 
 DEBUG=-D DEBUG
 
-Test7: Test7.cpp Event.o Time.o Timing.o Schedulable.o Professor.o Group.o Classroom.o Exception.o TimeException.o TimingException.o
+Test7: Test7.cpp Event.o Time.o Timing.o Schedulable.o Professor.o Group.o Classroom.o Exception.o TimeException.o TimingException.o XmlFileSerializerException.o
 	g++ Test7.cpp $(OBJ) -I ./Classes -o Test7 
 
 Event.o: $(WAY)Event.cpp $(WAY)Event.h
@@ -34,6 +34,9 @@ TimeException.o: $(WAY)TimeException.cpp $(WAY)TimeException.h
 
 TimingException.o: $(WAY)TimingException.cpp $(WAY)TimingException.h
 	g++ $(WAY)TimingException.cpp -c -o $(WAY)TimingException.o #$(DEBUG)
+
+XmlFileSerializerException.o: $(WAY)XmlFileSerializerException.cpp $(WAY)XmlFileSerializerException.h
+	g++ $(WAY)XmlFileSerializerException.cpp -c -o $(WAY)XmlFileSerializerException.o #$(DEBUG)
 
 clean:
 	rm -f $(OBJ) core
