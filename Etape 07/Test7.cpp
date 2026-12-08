@@ -15,7 +15,7 @@ void Essai2();
 void Essai3();
 void Essai4();
 void Essai5();
-//void Essai6();
+void Essai6();
 
 int main(int argc,char* argv[])
 {
@@ -33,7 +33,7 @@ int main(int argc,char* argv[])
       case 3 : Essai3(); break;
       case 4 : Essai4(); break;
       case 5 : Essai5(); break;
-      //case 6 : Essai6(); break;
+      case 6 : Essai6(); break;
       default : fini = true ; break;
     }
   }
@@ -282,9 +282,7 @@ void Essai5()
   cout << e2.toString() << endl;
 
   Event e3(9,"Theorie Java");
-  cout << "ok pour initialisation" << endl;
   fsw->write(e3);
-  cout << "ok pour write" << endl;
   cout << e3.toString() << endl;
 
   Event e4(17,"Labo C++");
@@ -332,7 +330,7 @@ void Essai5()
 }
 
 /*******************************************************************************************************/
-/*void Essai6()
+void Essai6()
 {
   cout << "----- 6. Test du template XmlFileSerializer avec des objets Classroom -----------------------" << endl;
   cout << "----- 6.1 Creation du fichier ---------------------------------------------------------------" << endl;
@@ -387,5 +385,5 @@ void Essai5()
     cout << "Fin de lecture." << endl;
     delete fsr;
   }
-}*/
+}
 
