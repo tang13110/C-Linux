@@ -11,6 +11,9 @@ using namespace std;
 namespace planning {
   class Event
   {
+    friend ostream& operator<<(ostream& s, const Event& vnt);
+    friend istream& operator>>(istream& s, Event& vnt);
+
     private:
       int code;
       char* title;

@@ -96,6 +96,50 @@ namespace planning {
     }
   };
 
+  //---Méthodes AMIES---//
+
+  ostream& operator<<(ostream& s, const Event& vnt){
+    string test(vnt.title);
+    s << "<Event>\n"
+    << "<code>\n"
+    << vnt.code << endl 
+    << "</code>\n"
+    << "<title>\n"
+    << test << endl
+    << "</title>\n";
+    if(vnt.timing != nullptr){
+      s << "<timing>\n"
+      << *vnt.timing << endl
+      << "</timing>\n";
+    }
+    s << "</Event>";
+    return s;
+  };
+
+  istream& operator>>(istream& s, Event& vnt){
+    string oubliettes;
+    string CODE, TITLE;
+    Timing timing;
+
+    getline(s,oubliettes);
+    getline(s,oubliettes);
+    getline(s,CODE);
+    getline(s,oubliettes);
+    getline(s,oubliettes);
+    getline(s, TITLE);
+    getline(s,oubliettes);
+    getline(s,oubliettes);
+    if(oubliettes == "<timing>"){
+      s >> timing;
+      getline(s,oubliettes);
+      getline(s,oubliettes);
+      vnt.setTiming(timing);
+    }
+
+    vnt.setCode(stoi(CODE)); vnt.setTitle(TITLE.c_str());
+    return s;
+  };
+
   //---Variables statiques---//
 
   int Event::currentCode = 1;

@@ -1,6 +1,7 @@
 #include "Timing.h"
 
 namespace planning{
+
 	//Variables statiques.
 	const string Timing::MONDAY = "Lundi", 
 	Timing::TUESDAY = "Mardi", 
@@ -11,7 +12,6 @@ namespace planning{
 	Timing::SUNDAY = "Dimanche";
 
 	//Constructeurs
-
 	Timing::Timing(){
 		#ifdef DEBUG
 			cout << "---Time constructeur par défaut" << endl;
@@ -40,7 +40,6 @@ namespace planning{
 	}
 
 	//Destructeur
-
 	Timing::~Timing(){
 		#ifdef DEBUG
 			cout << "---Time destructeur par défaut" << endl;
@@ -74,7 +73,6 @@ namespace planning{
 	}
 
 	//Méthodes
-
 	void Timing::display() {
 		cout << getDay() << " ";
 		start.display();
@@ -119,22 +117,23 @@ namespace planning{
 		return compTiming(tmg)==0;
 	};
 
-	ostream& operator<<(ostream& s, const Timing& tm){
+	//Méthodes AMIES//
+	ostream& operator<<(ostream& s, const Timing& tmg){
 		s << "<Timing>\n"
 		<< "<day>\n"
-		<< tm.day << endl 
+		<< tmg.day << endl 
 		<< "</day>\n"
 		<< "<start>\n"
-		<< tm.start << endl
+		<< tmg.start << endl
 		<< "</start>\n"
 		<< "<duration>\n"
-		<< tm.duration << endl
+		<< tmg.duration << endl
 		<< "</duration>\n"
 		<< "</Timing>";
 		return s;
 	};
 
-	istream& operator>>(istream& s, Timing& tm){
+	istream& operator>>(istream& s, Timing& tmg){
 		string oubliettes;
 		string DAY;
 		Time START, DURATION;
@@ -149,7 +148,7 @@ namespace planning{
 		s >> DURATION;
 		getline(s,oubliettes);
 		getline(s,oubliettes);
-		tm.setDay(DAY); tm.setStart(START); tm.setDuration(DURATION);
+		tmg.setDay(DAY); tmg.setStart(START); tmg.setDuration(DURATION);
 		return s;
 	};
 }
