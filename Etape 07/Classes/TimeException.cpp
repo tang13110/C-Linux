@@ -1,6 +1,7 @@
 #include "TimeException.h"
 
 namespace planning {
+	
 	//---Variables statiques---//
 	const int TimeException::INVALID_HOUR = 1, 
 	TimeException::INVALID_MINUTE = 2, 

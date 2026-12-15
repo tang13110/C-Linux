@@ -1,6 +1,10 @@
 #include "Event.h"
 
 namespace planning {
+
+  //---Variables statiques---//
+
+  int Event::currentCode = 1;
   
   //---Constructeurs---//
 
@@ -115,13 +119,13 @@ namespace planning {
   //---Méthodes AMIES---//
 
   ostream& operator<<(ostream& s, const Event& vnt){
-    string test(vnt.title);
+    string charToString(vnt.title);
     s << "<Event>\n"
     << "<code>\n"
     << vnt.code << endl 
     << "</code>\n"
     << "<title>\n"
-    << test << endl
+    << charToString << endl
     << "</title>\n";
     if(vnt.timing != nullptr){
       s << "<timing>\n"
@@ -155,8 +159,4 @@ namespace planning {
     vnt.setCode(stoi(CODE)); vnt.setTitle(TITLE.c_str());
     return s;
   };
-
-  //---Variables statiques---//
-
-  int Event::currentCode = 1;
 }

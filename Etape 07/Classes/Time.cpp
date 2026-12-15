@@ -179,10 +179,8 @@ namespace planning {
 	int Time::compTime(const Time& tm) const {
 		if(hour < tm.hour) return -1;
 		if(hour > tm.hour) return 1;
-		//même heure
 		if(minute < tm.minute) return -1;
 		if(minute > tm.minute) return 1;
-		//même minute donc mm heure
 		return 0;
 	};
 
@@ -225,8 +223,8 @@ namespace planning {
 		getline(s,MINUTE);
 		getline(s,oubliettes);
 		getline(s,oubliettes);
-		tm.hour = stoi(HEURE);
-		tm.minute = stoi(MINUTE);
+		tm.setHour(stoi(HEURE));
+		tm.setMinute(stoi(MINUTE));
 		return s;
 	};
 

@@ -47,7 +47,7 @@ namespace planning{
 	};
 
 	//Set et Get
-	void Timing::setDay(const string d){
+	void Timing::setDay(const string& d){
 		if(d != "---" && posDays(d) == -1){throw(TimingException(TimingException::INVALID_DAY));}
 		day = d;
 	};
@@ -87,10 +87,8 @@ namespace planning{
 		if(tmg.day == day){
 			if(start > tmg.start) return 1;
 			if(start < tmg.start) return -1;
-			//même heure de début
 			if(duration > tmg.duration) return 1;
 			if(duration < tmg.duration) return -1;
-			//même durée
 			return 0;
 		}else{
 			if(posDays(day) > posDays(tmg.day)) return 1;
@@ -108,6 +106,13 @@ namespace planning{
 		if(day == Timing::SUNDAY){return 7;};
 		return -1;
 	}
+
+	Timing& Timing::operator=(const Timing& tmg){
+		setDay(tmg.day);
+		setStart(tmg.start);
+		setDuration(tmg.duration);
+		return(*this);
+	};
 
 	int Timing::operator>(const Timing& tmg) const {
 		return compTiming(tmg)==1;

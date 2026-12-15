@@ -17,6 +17,7 @@ class XmlFileSerializer{
 		string collectionName;
 
 	public:
+		//ATTENTION ! je dois rajouter les ref et les const//
 		//---Variables constantes---//
 			static const char READ, WRITE;
 
@@ -29,8 +30,8 @@ class XmlFileSerializer{
 		~XmlFileSerializer();
 
 		//---Méthodes---//
-		string getFilename();
-		string getCollectionName();
+		const string getFilename() const;
+		const string getCollectionName() const;
 		bool isReadable();
 		bool isWritable();
 		void write(const T& val);

@@ -45,12 +45,12 @@
 
 //---Méthodes---//
 	template<typename T>
-	string XmlFileSerializer<T>::getFilename(){
+	const string XmlFileSerializer<T>::getFilename() const {
 		return fileName;
 	};
 
 	template<typename T>
-	string XmlFileSerializer<T>::getCollectionName(){
+	const string XmlFileSerializer<T>::getCollectionName() const {
 		return collectionName;
 	};
 

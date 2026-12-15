@@ -21,6 +21,9 @@ namespace planning {
 
     public:
 
+      //---Variables statiques---//
+      static int currentCode;
+
       //---Constructeurs---//
       Event(); 
       Event(int a, const char* t);
@@ -41,9 +44,6 @@ namespace planning {
       //---Méthodes---//
       void display() const;
       string toString();
-
-      //---Variables statiques---//
-      static int currentCode;
   };
 
 }

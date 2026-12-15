@@ -34,17 +34,17 @@ namespace planning {
 			~Timing();
 
 			//---set et get---//
-			void setDay(const string d); //par référence + const
+			void setDay(const string& d);
 			void setStart(const Time& strt);
 			void setDuration(const Time& drt);
 
 			const string getDay () const;
 			Time getStart() const;
 			Time getDuration() const;
+			Timing& operator=(const Timing& tmg);
 			int operator>(const Timing& tmg) const;
 			int operator<(const Timing& tmg) const;
 			int operator==(const Timing& tmg) const;
-			//faire l'opérateur égal
 
 			//---méthodes---//
 			void display();
