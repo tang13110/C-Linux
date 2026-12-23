@@ -22,8 +22,8 @@ class Exception{
 
 	//--Set et Get---//
 		string getMessage() const;
-		void setMessage(string msg);
-		Exception& operator=(const Exception& Xcpt);
+		void setMessage(string msg); //const et ref
+ 		Exception& operator=(const Exception& Xcpt);
 };
 
 #endif

@@ -11,6 +11,7 @@ using namespace std;
 namespace planning {
 	class Time
 	{
+		//No except !!
 		friend Time operator+(int number, Time& tm);
 		friend Time operator-(int number, Time& tm);
 		friend ostream& operator<<(ostream& s, const Time& tm);

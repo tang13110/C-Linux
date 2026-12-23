@@ -1,6 +1,7 @@
 #include "TimingException.h"
 
 namespace planning {
+	
 	//---Variables statiques---//
 	const int TimingException::INVALID_DAY = 1, 
 	TimingException::NO_TIMING = 2;

@@ -123,6 +123,7 @@ namespace planning {
 	};
 
 	Time Time::operator++(){
+		//refaire un test IF pour vérifier la limite et utiliser OVERFLOW
 		(*this) = (*this) + 30;
 		if((*this) > Time(23, 59)){
 			throw TimeException(TimeException::OVERFLOW);
