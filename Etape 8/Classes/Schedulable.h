@@ -12,6 +12,7 @@ class Schedulable
 
 	public:
 
+		static int currentId;
 		//Constructeurs//
 		Schedulable();
 		Schedulable(int num);

@@ -29,6 +29,7 @@ class Group : public Schedulable
 		string toString() const override;
 		string tuple() const override;
 		Group& operator=(const Group& grp);
+		bool operator<(const Group& grp) const;
 };
 
 #endif

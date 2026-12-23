@@ -1,4 +1,8 @@
 #include "Schedulable.h"
+	
+	//Variable statique constante//
+
+	int Schedulable::currentId = 1;
 
 	//Constructeurs//
 	Schedulable::Schedulable(){

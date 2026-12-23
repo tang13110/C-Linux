@@ -33,5 +33,6 @@ class Classroom : public Schedulable
 		string toString() const override;
 		string tuple() const override;
 		Classroom& operator=(const Classroom& clsrm);
+		bool operator<(const Classroom& clsrm) const;
 };
 #endif

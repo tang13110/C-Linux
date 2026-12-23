@@ -31,6 +31,7 @@ class Professor : public Schedulable
 		string toString() const override;
 		string tuple() const override;
 		Professor& operator=(const Professor& pf);
+		bool operator<(const Professor& pf) const;
 };
 
 #endif

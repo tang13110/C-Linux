@@ -51,6 +51,10 @@
 		return (*this);
 	};
 
+	bool Group::operator<(const Group& grp) const{
+		return name < grp.name;
+	};
+
 	//Méthodes amies//
 	ostream& operator<<(ostream& s, const Group& grp){
 		cout << grp.toString();

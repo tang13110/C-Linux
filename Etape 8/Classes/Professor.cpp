@@ -65,6 +65,10 @@
 		return (*this);
 	};
 
+	bool Professor::operator<(const Professor& pf) const{
+		return lastName < pf.lastName;
+	};
+
 	//Méthodes amies//
 	ostream& operator<<(ostream& s, const Professor& pf){
 		cout << pf.toString();

@@ -63,6 +63,10 @@
 		return (*this);
 	};
 
+	bool Classroom::operator<(const Classroom& clsrm) const {
+		return name < clsrm.name;
+	};
+
 	//Méthodes amies//
 	ostream& operator<<(ostream& s, const Classroom& clsrm){
 		s << "<Classroom>\n"
