@@ -1,16 +1,16 @@
 #include <iostream>
 using namespace std;
 
-#include "Timetable.h"
+//#include "Timetable.h"
 
 int  Menu();
-void Essai1(Timetable&);
+/*void Essai1(Timetable&);
 void Essai2(Timetable&);
-void Essai3(Timetable&);
+void Essai3(Timetable&);*/
 
 int main(int argc,char* argv[])
 {
-  // Creation de l'horaire
+  /*// Creation de l'horaire
   Timetable t;
 
   // Ajout de locaux
@@ -32,7 +32,7 @@ int main(int argc,char* argv[])
   t.addGroup("INFO2_I201");                   // id = 12
   t.addGroup("INFO2_D202");                   // id = 13
   t.addGroup("INFO2_I202");                   // id = 14
-  t.addGroup("INFO2_R201");                   // id = 15
+  t.addGroup("INFO2_R201");                   // id = 15*/
 
   int choix;
   bool fini = false; 
@@ -42,9 +42,9 @@ int main(int argc,char* argv[])
     else choix = Menu();
     switch(choix)
     {
-      case 1 : Essai1(t); break;
+      /*case 1 : Essai1(t); break;
       case 2 : Essai2(t); break;
-      case 3 : Essai3(t); break;
+      case 3 : Essai3(t); break;*/
       default : fini = true ; break;
     }
   }
@@ -71,7 +71,7 @@ int Menu()
 }
 
 /*******************************************************************************************************/
-void Essai1(Timetable& t)
+/*void Essai1(Timetable& t)
 {
   cout << "////////// Avant ///////////////////////////////////////////////////////////////////////" << endl;
   t.displayClassrooms();
@@ -93,10 +93,10 @@ void Essai1(Timetable& t)
 
   cout << "////////// Apres suppression par id ////////////////////////////////////////////////////" << endl;
   t.displayClassrooms();
-}
+}*/
 
 /*******************************************************************************************************/
-void Essai2(Timetable& t)
+/*void Essai2(Timetable& t)
 {
   cout << "////////// Avant ///////////////////////////////////////////////////////////////////////" << endl;
   t.displayProfessors();
@@ -118,10 +118,10 @@ void Essai2(Timetable& t)
 
   cout << "////////// Apres suppression par id ////////////////////////////////////////////////////" << endl;
   t.displayProfessors();
-}
+}*/
 
 /*******************************************************************************************************/
-void Essai3(Timetable& t)
+/*void Essai3(Timetable& t)
 {
   cout << "////////// Avant ///////////////////////////////////////////////////////////////////////" << endl;
   t.displayGroups();
@@ -143,4 +143,4 @@ void Essai3(Timetable& t)
 
   cout << "////////// Apres suppression par id ////////////////////////////////////////////////////" << endl;
   t.displayGroups();
-}
+}*/
