@@ -1,4 +1,6 @@
 #include "Timetable.h"
+	
+	Timetable Timetable::instance;
 
 	//Constructeurs//
 	Timetable::Timetable(){
@@ -15,6 +17,14 @@
 	};
 
 	//méthodes//
+
+	Timetable& Timetable::getInstance(){
+		#ifdef DEBUG
+			cout << "Entrée getInstance Timetable" << endl;
+		#endif
+			return instance;
+	};
+
 	//Classroom//
 	int Timetable::addClassroom(const string& name,int seatingCapacity){
 		Classroom Classroom(Schedulable::currentId, name, seatingCapacity);

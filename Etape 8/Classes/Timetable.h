@@ -8,19 +8,21 @@ using namespace std;
 class Timetable
 {
  	private:
-		 set<Classroom> classrooms;
-		 set<Professor> professors;
-		 set<Group> groups;
+ 		Timetable();
+		set<Classroom> classrooms;
+		set<Professor> professors;
+		set<Group> groups;
+		Timetable(const Timetable&) = delete;
+    	Timetable& operator=(const Timetable&) = delete;
+    	static Timetable instance;
 
  	public:
-
- 		//Constructeur//
-		 Timetable();
-
 		//Destructeur//
 		 ~Timetable();
 
 		//Méthodes//
+		static Timetable& getInstance();
+
 		//Classroom//
 		int addClassroom(const string& name,int seatingCapacity);
 		void displayClassrooms() const;

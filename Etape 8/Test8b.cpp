@@ -4,9 +4,9 @@ using namespace std;
 #include "Timetable.h"
 
 int  Menu();
-//void Essai1();
-//void Essai2();
-//void Essai3();
+void Essai1();
+void Essai2();
+void Essai3();
 
 int main(int argc,char* argv[])
 {
@@ -14,7 +14,7 @@ int main(int argc,char* argv[])
   // inutile !
 
   // Ajout de locaux
-  /*Timetable::getInstance().addClassroom("LP01",35);                  // id = 1
+  Timetable::getInstance().addClassroom("LP01",35);                  // id = 1
   Timetable::getInstance().addClassroom("AN",110);                   // id = 2
   Timetable::getInstance().addClassroom("PV12",20);                  // id = 3
   Timetable::getInstance().addClassroom("PV11",20);                  // id = 4
@@ -32,7 +32,7 @@ int main(int argc,char* argv[])
   Timetable::getInstance().addGroup("INFO2_I201");                   // id = 12
   Timetable::getInstance().addGroup("INFO2_D202");                   // id = 13
   Timetable::getInstance().addGroup("INFO2_I202");                   // id = 14
-  Timetable::getInstance().addGroup("INFO2_R201");*/                   // id = 15
+  Timetable::getInstance().addGroup("INFO2_R201");                   // id = 15
 
   int choix;
   bool fini = false; 
@@ -42,9 +42,9 @@ int main(int argc,char* argv[])
     else choix = Menu();
     switch(choix)
     {
-      case 1 : //Essai1(); break;
-      case 2 : //Essai2(); break;
-      case 3 : //Essai3(); break;
+      case 1 : Essai1(); break;
+      case 2 : Essai2(); break;
+      case 3 : Essai3(); break;
       default : fini = true ; break;
     }
   }
@@ -71,7 +71,7 @@ int Menu()
 }
 
 /*******************************************************************************************************/
-/*void Essai1()
+void Essai1()
 {
   cout << "////////// Avant ///////////////////////////////////////////////////////////////////////" << endl;
   Timetable::getInstance().displayClassrooms();
@@ -93,10 +93,10 @@ int Menu()
 
   cout << "////////// Apres suppression par id ////////////////////////////////////////////////////" << endl;
   Timetable::getInstance().displayClassrooms();
-}*/
+}
 
 /*******************************************************************************************************/
-/*void Essai2()
+void Essai2()
 {
   cout << "////////// Avant ///////////////////////////////////////////////////////////////////////" << endl;
   Timetable::getInstance().displayProfessors();
@@ -118,10 +118,10 @@ int Menu()
 
   cout << "////////// Apres suppression par id ////////////////////////////////////////////////////" << endl;
   Timetable::getInstance().displayProfessors();
-}*/
+}
 
 /*******************************************************************************************************/
-/*void Essai3()
+void Essai3()
 {
   cout << "////////// Avant ///////////////////////////////////////////////////////////////////////" << endl;
   Timetable::getInstance().displayGroups();
@@ -143,4 +143,4 @@ int Menu()
 
   cout << "////////// Apres suppression par id ////////////////////////////////////////////////////" << endl;
   Timetable::getInstance().displayGroups();
-}*/
+}
