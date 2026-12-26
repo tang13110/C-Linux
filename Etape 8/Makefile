@@ -2,8 +2,8 @@ WAY=./Classes/
 OBJ=$(WAY)Time.o $(WAY)Event.o $(WAY)Timing.o $(WAY)Professor.o $(WAY)Group.o $(WAY)Schedulable.o $(WAY)Classroom.o $(WAY)Exception.o $(WAY)TimeException.o $(WAY)TimingException.o $(WAY)XmlFileSerializerException.o $(WAY)Timetable.o
 DEBUG=-D DEBUG
 
-Test8: Test8a.cpp Event.o Time.o Timing.o Schedulable.o Professor.o Group.o Classroom.o Exception.o TimeException.o TimingException.o XmlFileSerializerException.o Timetable.o
-	g++ Test8a.cpp $(OBJ) -I ./Classes -o Test8 
+Test8: Test8b.cpp Event.o Time.o Timing.o Schedulable.o Professor.o Group.o Classroom.o Exception.o TimeException.o TimingException.o XmlFileSerializerException.o Timetable.o
+	g++ Test8b.cpp $(OBJ) -I ./Classes -o Test8 
 
 Event.o: $(WAY)Event.cpp $(WAY)Event.h
 	g++ $(WAY)Event.cpp -c -o $(WAY)Event.o #$(DEBUG)
