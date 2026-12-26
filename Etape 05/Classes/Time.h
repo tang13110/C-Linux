@@ -35,7 +35,7 @@ namespace planning {
 			//---set et get---//
 			void setHour (int h);
 			void setMinute(int m);
-			int getHour() const;
+			int getHour() const noexcept;
 			int getMinute() const;
 			Time& operator=(const Time& tm);
 			Time operator+(int number) const;

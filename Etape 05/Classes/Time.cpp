@@ -62,7 +62,7 @@ namespace planning {
 		}
 	}; 
 
-	int Time::getHour() const {return hour;};
+	int Time::getHour() const noexcept {return hour;};
 
 	int Time::getMinute() const {return minute;};
 
@@ -123,37 +123,35 @@ namespace planning {
 	};
 
 	Time Time::operator++(){
-		(*this) = (*this) + 30;
-		if((*this) > Time(23, 59)){
+		if((*this) > Time(23, 29)){
 			throw TimeException(TimeException::OVERFLOW);
 		}
+		(*this) = (*this) + 30;
 		return (*this);
 	};
 
 	Time Time::operator++(int pourDiff){
-		Time copie(*this);
-		(*this) = (*this) + 30;
-		if(copie > Time(23, 59)){
+		if((*this) > Time(23, 29)){
 			throw TimeException(TimeException::OVERFLOW);
 		}
-		return copie;
+		(*this) = (*this) + 30;
+		return (*this);
 	};
 
 	Time Time::operator--(){
-		(*this) = (*this) - 30;
-		if((*this) < Time(0,0)){
+		if((*this) < Time(0, 30)){
 			throw TimeException(TimeException::OVERFLOW);
 		}
+		(*this) = (*this) - 30;
 		return (*this);
 	};
 
 	Time Time::operator--(int pourDiff){
-		Time copie(*this);
-		(*this) = (*this) - 30;
-		if(copie < Time(0,0)){
+		if((*this) < Time(0, 30)){
 			throw TimeException(TimeException::OVERFLOW);
 		}
-		return copie;
+		(*this) = (*this) - 30;
+		return (*this);
 	};
 
 	//méthodes//

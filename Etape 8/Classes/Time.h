@@ -37,24 +37,24 @@ namespace planning {
 			//---set et get---//
 			void setHour (int h);
 			void setMinute(int m);
-			int getHour() const;
-			int getMinute() const;
-			Time& operator=(const Time& tm);
-			Time operator+(int number) const;
-			Time operator+(const Time& tm) const;
-			Time operator-(int number) const;
-			Time operator-(const Time& tm) const;
-			int operator<(const Time& tm) const;
-			int operator>(const Time& tm) const;
-			int operator==(const Time& tm) const;
+			int getHour() const noexcept;
+			int getMinute() const noexcept;
+			Time& operator=(const Time& tm) noexcept;
+			Time operator+(int number) const noexcept;
+			Time operator+(const Time& tm) const noexcept;
+			Time operator-(int number) const noexcept;
+			Time operator-(const Time& tm) const noexcept;
+			int operator<(const Time& tm) const noexcept;
+			int operator>(const Time& tm) const noexcept;
+			int operator==(const Time& tm) const noexcept;
 			Time operator++();
 			Time operator++(int pourDiff);
 			Time operator--();
 			Time operator--(int pourDiff);
 
 			//---méthodes---//
-			void display() const;
-			string toString();
+			void display() const noexcept;
+			string toString() noexcept;
 	};
 }
 

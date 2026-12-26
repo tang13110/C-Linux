@@ -62,17 +62,17 @@ namespace planning {
 		}
 	}; 
 
-	int Time::getHour() const {return hour;};
+	int Time::getHour() const noexcept{return hour;};
 
-	int Time::getMinute() const {return minute;};
+	int Time::getMinute() const noexcept{return minute;};
 
-	Time& Time::operator=(const Time&tm){
+	Time& Time::operator=(const Time&tm) noexcept{
 		setHour(tm.hour);
 		setMinute(tm.minute);
 		return(*this);
 	};
 
-	Time Time::operator+(int number) const {
+	Time Time::operator+(int number) const noexcept{
 		if(number < 0){
 			Time copie(*this);
 			return copie - (number * -1);
@@ -83,14 +83,14 @@ namespace planning {
 		}
 	};
 
-	Time Time::operator+(const Time& tm) const {
+	Time Time::operator+(const Time& tm) const noexcept{
 		Time copie(*this);
 		int totalMinutes = tm.hour * 60 + tm.minute;
 		copie = copie + totalMinutes;
 		return copie;
 	};
 
-	Time Time::operator-(int number) const {
+	Time Time::operator-(int number) const noexcept{
 		
 		if(number < 0){
 			Time copie(*this);
@@ -103,63 +103,60 @@ namespace planning {
 			}
 	};
 
-	Time Time::operator-(const Time& tm) const {
+	Time Time::operator-(const Time& tm) const noexcept{
 		Time copie(*this);
 		int totalMinutes = tm.hour * 60 + tm.minute;
 		copie = copie - totalMinutes;
 		return copie;
 	};
 
-	int Time::operator<(const Time& tm) const {
+	int Time::operator<(const Time& tm) const noexcept{
 		return compTime(tm)==-1;
 	};
 
-	int Time::operator>(const Time& tm) const {
+	int Time::operator>(const Time& tm) const noexcept{
 		return compTime(tm)==1;
 	};
 
-	int Time::operator==(const Time& tm) const {
+	int Time::operator==(const Time& tm) const noexcept{
 		return compTime(tm)==0;
 	};
 
 	Time Time::operator++(){
-		//refaire un test IF pour vérifier la limite et utiliser OVERFLOW
-		(*this) = (*this) + 30;
-		if((*this) > Time(23, 59)){
+		if((*this) > Time(23, 29)){
 			throw TimeException(TimeException::OVERFLOW);
 		}
+		(*this) = (*this) + 30;
 		return (*this);
 	};
 
 	Time Time::operator++(int pourDiff){
-		Time copie(*this);
-		(*this) = (*this) + 30;
-		if(copie > Time(23, 59)){
+		if((*this) > Time(23, 29)){
 			throw TimeException(TimeException::OVERFLOW);
 		}
-		return copie;
+		(*this) = (*this) + 30;
+		return (*this);
 	};
 
 	Time Time::operator--(){
-		(*this) = (*this) - 30;
-		if((*this) < Time(0,0)){
+		if((*this) < Time(0, 30)){
 			throw TimeException(TimeException::OVERFLOW);
 		}
+		(*this) = (*this) - 30;
 		return (*this);
 	};
 
 	Time Time::operator--(int pourDiff){
-		Time copie(*this);
-		(*this) = (*this) - 30;
-		if(copie < Time(0,0)){
+		if((*this) < Time(0, 30)){
 			throw TimeException(TimeException::OVERFLOW);
 		}
-		return copie;
+		(*this) = (*this) - 30;
+		return (*this);
 	};
 
 	//méthodes//
 
-	void Time::display() const{
+	void Time::display() const noexcept{
 		if(minute < 10){
 			cout << hour << "h0" << minute << " ";
 		}
@@ -168,7 +165,7 @@ namespace planning {
 		}
 	};
 
-	string Time::toString(){
+	string Time::toString() noexcept{ 
 		if(minute < 10){
 			return to_string(hour) + "h0" + to_string(minute);
 		}
